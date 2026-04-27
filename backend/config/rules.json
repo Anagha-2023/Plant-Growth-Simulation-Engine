@@ -1,0 +1,163 @@
+{
+  "variables": [
+    {
+      "name": "water",
+      "label": "Water Level",
+      "options": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    {
+      "name": "sunlight",
+      "label": "Sunlight Level",
+      "options": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    {
+      "name": "humidity",
+      "label": "Humidity",
+      "options": ["low", "medium", "high"],
+      "default": "medium"
+    }
+  ],
+  "statusThresholds": [
+    { "minGrowth": 0, "label": "Seedling", "emoji": "🌱" },
+    { "minGrowth": 15, "label": "Sprouting", "emoji": "🌿" },
+    { "minGrowth": 35, "label": "Vegetative", "emoji": "🪴" },
+    { "minGrowth": 55, "label": "Flowering", "emoji": "🌸" },
+    { "minGrowth": 80, "label": "Fruiting", "emoji": "🍎" }
+  ],
+  "healthStatuses": [
+    { "minHealth": 0, "label": "Dead", "color": "#4a4a4a" },
+    { "minHealth": 10, "label": "Critical", "color": "#dc2626" },
+    { "minHealth": 25, "label": "Wilting", "color": "#f97316" },
+    { "minHealth": 50, "label": "Fair", "color": "#eab308" },
+    { "minHealth": 70, "label": "Healthy", "color": "#22c55e" },
+    { "minHealth": 90, "label": "Thriving", "color": "#10b981" }
+  ],
+  "rules": [
+    {
+      "id": "drought-stress",
+      "name": "Drought Stress",
+      "conditions": { "water": "low", "sunlight": "high" },
+      "effects": { "health": -15, "stress": 20, "growth": -3 },
+      "probability": 1.0,
+      "description": "Intense sunlight with insufficient water causes dehydration and wilting."
+    },
+    {
+      "id": "optimal-growth",
+      "name": "Optimal Growth",
+      "conditions": { "water": "medium", "sunlight": "medium" },
+      "effects": { "health": 5, "stress": -10, "growth": 8 },
+      "probability": 1.0,
+      "description": "Balanced water and sunlight promote steady, healthy growth."
+    },
+    {
+      "id": "root-rot-risk",
+      "name": "Root Rot Risk",
+      "conditions": { "water": "high", "sunlight": "low" },
+      "effects": { "health": -12, "stress": 15, "growth": -5 },
+      "probability": 0.8,
+      "description": "Excess water with low light creates conditions favorable for root rot."
+    },
+    {
+      "id": "sunburn",
+      "name": "Sunburn Damage",
+      "conditions": { "sunlight": "high", "humidity": "low" },
+      "effects": { "health": -8, "stress": 12, "growth": -2 },
+      "probability": 0.7,
+      "description": "Intense sun with dry air can scorch leaves."
+    },
+    {
+      "id": "tropical-boost",
+      "name": "Tropical Boost",
+      "conditions": { "water": "high", "sunlight": "high", "humidity": "high" },
+      "effects": { "health": 8, "stress": -5, "growth": 12 },
+      "probability": 1.0,
+      "description": "Tropical conditions accelerate growth dramatically."
+    },
+    {
+      "id": "mild-dehydration",
+      "name": "Mild Dehydration",
+      "conditions": { "water": "low", "sunlight": "medium" },
+      "effects": { "health": -5, "stress": 8, "growth": -1 },
+      "probability": 1.0,
+      "description": "Insufficient water under moderate sun slows growth."
+    },
+    {
+      "id": "overwatering-stress",
+      "name": "Overwatering Stress",
+      "conditions": { "water": "high", "sunlight": "medium" },
+      "effects": { "health": -3, "stress": 5, "growth": 2 },
+      "probability": 0.6,
+      "description": "Excess water can stress roots even with adequate sun."
+    },
+    {
+      "id": "shade-adaptation",
+      "name": "Shade Adaptation",
+      "conditions": { "sunlight": "low", "water": "medium" },
+      "effects": { "health": 2, "stress": -3, "growth": 3 },
+      "probability": 1.0,
+      "description": "Plant adapts to low light with moderate water availability."
+    },
+    {
+      "id": "fungal-risk",
+      "name": "Fungal Disease Risk",
+      "conditions": { "humidity": "high", "water": "high" },
+      "effects": { "health": -10, "stress": 10, "growth": -4 },
+      "probability": 0.4,
+      "description": "High moisture environment increases risk of fungal infections."
+    },
+    {
+      "id": "humidity-comfort",
+      "name": "Humidity Comfort",
+      "conditions": { "humidity": "medium", "sunlight": "medium" },
+      "effects": { "health": 3, "stress": -5, "growth": 2 },
+      "probability": 1.0,
+      "description": "Moderate humidity supports transpiration and nutrient uptake."
+    },
+    {
+      "id": "desert-conditions",
+      "name": "Desert Conditions",
+      "conditions": { "water": "low", "sunlight": "high", "humidity": "low" },
+      "effects": { "health": -20, "stress": 25, "growth": -8 },
+      "probability": 1.0,
+      "description": "Extreme heat with no water — plant rapidly deteriorates."
+    },
+    {
+      "id": "perfect-conditions",
+      "name": "Perfect Conditions",
+      "conditions": { "water": "medium", "sunlight": "medium", "humidity": "medium" },
+      "effects": { "health": 8, "stress": -15, "growth": 10 },
+      "probability": 1.0,
+      "description": "All conditions perfectly balanced — maximum growth potential."
+    },
+    {
+      "id": "low-light-low-water",
+      "name": "Dormancy Onset",
+      "conditions": { "water": "low", "sunlight": "low" },
+      "effects": { "health": -3, "stress": 5, "growth": -2 },
+      "probability": 1.0,
+      "description": "Plant enters a semi-dormant state to conserve energy."
+    },
+    {
+      "id": "high-sun-medium-water",
+      "name": "Accelerated Photosynthesis",
+      "conditions": { "water": "medium", "sunlight": "high" },
+      "effects": { "health": 2, "stress": 3, "growth": 7 },
+      "probability": 1.0,
+      "description": "Strong sunlight with adequate water drives fast photosynthesis."
+    }
+  ],
+  "bonuses": {
+    "consecutiveOptimalDays": {
+      "threshold": 3,
+      "growthMultiplier": 1.5,
+      "description": "Growth accelerates after consecutive optimal days"
+    },
+    "recoveryBonus": {
+      "stressThreshold": 50,
+      "healthRecoveryOnLowStress": 5,
+      "description": "When stress drops below threshold, plant recovers faster"
+    }
+  }
+}
